@@ -128,7 +128,7 @@ name `WHOOP <serial>`, MTU 247).
 | Live vitals stream (`toggle_realtime_hr`) | ✅ 1 Hz type-40 frames on `fd4b0005` |
 | **Type-40 decode: live HR + R-R intervals** | ✅ **decoded** (NOOP layout, verified against our captured frames: 78 bpm + RR ms) — the dashboard shows it live |
 | **Alarms + haptics** (`set_alarm_time` + `run_alarm`) | ✅ **physically felt on a wrist** — band reported `SUCCESSFUL_PLAY` |
-| Battery pack info (`get_battery_pack_info`) | ✅ returns pack serial `<pack serial>` |
+| Battery pack info (`get_battery_pack_info`) | ✅ returns the pack serial |
 | Historical storage cursors (`get_data_range`) | ✅ 65-byte body: ring boundary, read/write/ack cursors, capacity, estimates, 4 clock pairs (NOOP layout) |
 | Bulk historical download (`send_historical_data` flow) | ⏳ scripted; ack now echoes the HISTORY_END token verbatim and only after disk persistence |
 | Standard `0x2A37` heart rate | ⚠️ subscribes, stays silent on this band — live HR arrives via type-40 frames instead |
@@ -673,8 +673,8 @@ format — only the transport differs). The response-format tables above
   run under **Windows Python** (`python.exe …` from the repo dir; it's a
   Dropbox path visible to both sides). WSL's `python3` can't reach the
   radio and has no bleak. Windows Python 3.14 has bleak installed.
-- The band is at `XX:XX:XX:XX:XX:XX` (as of writing; addresses can rotate —
-  `scan` rather than hardcode).
+- Find the band's address with `scan` (it can rotate, so don't
+  hardcode it).
 - **Phone-bridge driving:** ensure the app is running on the phone and
   `adb.exe forward tcp:8443 tcp:8443` is active (adb lives in the Android
   SDK: `C:\Users\<user>\AppData\Local\Android\Sdk\platform-tools\adb.exe`;
